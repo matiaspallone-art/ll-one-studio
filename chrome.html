@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play the Chrome — ll - one</title>
+<meta name="description" content="Touch the metal. It rings.">
+<meta name="theme-color" content="#0b0c10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ll - one">
+<meta property="og:title" content="Play the Chrome — ll - one">
+<meta property="og:description" content="Touch the metal. It rings.">
+<meta property="og:url" content="https://ll-one-studio.vercel.app/chrome">
+<link rel="canonical" href="https://ll-one-studio.vercel.app/chrome">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Página propia de "Play the Chrome" a pantalla completa (para enlazar desde Nilkee o historias). */
+html,body{height:100%;overflow:hidden}
+body::before{display:none}
+body{touch-action:none;user-select:none;-webkit-user-select:none}
+.instrument.full{position:fixed;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0}
+@media (max-width:700px){.instrument.full{aspect-ratio:auto}}
+.ui{position:fixed;z-index:4;letter-spacing:.04em}
+.brand{top:calc(18px + env(safe-area-inset-top));left:20px;font-size:14px;color:var(--ivory);opacity:.85;text-decoration:none}
+.title{bottom:calc(20px + env(safe-area-inset-bottom));left:20px;font-family:var(--f-display);font-style:italic;font-size:22px;opacity:.9;pointer-events:none}
+.instrument.full .sound-btn{top:calc(.8rem + env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<div class="instrument full">
+  <canvas id="instrument" tabindex="0" aria-label="Interactive liquid chrome instrument. Tap or drag to play notes; keys A to semicolon also play."></canvas>
+  <span class="inst-note" id="inst-note" aria-hidden="true"></span>
+  <button class="btn sound-btn" type="button" data-sound aria-pressed="false">Tap for sound</button>
+  <div class="inst-hint" id="inst-hint"><span class="label">Tap anywhere · sound on</span></div>
+</div>
+<a class="ui brand" href="/">ll - one</a>
+<div class="ui title">Play the Chrome</div>
+<script src="audio.js"></script>
+<script src="interactive.js"></script>
+</body>
+</html>
